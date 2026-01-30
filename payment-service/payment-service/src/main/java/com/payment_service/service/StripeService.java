@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class StripeService {
 
-    @Value("${stripe.secret.Key}")
+    @Value("${stripe.secret.key}")
     private String secretKey;
 
     //stripe -API
@@ -51,7 +51,6 @@ public class StripeService {
         SessionCreateParams params =
                 SessionCreateParams.builder()
                         .setMode(SessionCreateParams.Mode.PAYMENT)
-                        .setMode(SessionCreateParams.Mode.PAYMENT)
                         .setSuccessUrl("http://localhost:8083/product/v1/success?session_id={CHECKOUT_SESSION_ID}")
                         .setCancelUrl("http://localhost:8083/cancel")
                         .addLineItem(lineItem)
@@ -62,6 +61,7 @@ public class StripeService {
         try {
             session = Session.create(params);
         } catch (StripeException e) {
+            throw new RuntimeException("Stripe session creation failed", e);
             //log the error
         }
 
